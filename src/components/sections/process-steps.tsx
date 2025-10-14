@@ -1,26 +1,36 @@
 import Image from 'next/image';
+import type { StaticImageData } from 'next/image';
+import RegistroImage from '@/img/paso1.png';
+import DescargaImage from '@/img/paso2.png';
+import PagoImage from '@/img/paso3.png';
+import ConsultaImage from '@/img/paso4.png';
 import React from 'react';
 
+type ProcessStep = {
+  step: string;
+  description: string;
+  imageUrl: string | StaticImageData;
+};
 const processStepsData = [
   {
     step: 'Paso 1:',
-    description: 'Conecta tu empresa a Cobre vía Portal o API.',
-    imageUrl: 'https://cdn.prod.website-files.com/67e310fc26a7ea5ef01f179f/686dd3ef682f4e13a97c6dfd_comp_7.avif',
+    description: 'Registrate en Bemovil completamente GRATIS  .',
+    imageUrl: RegistroImage,
   },
   {
     step: 'Paso 2:',
-    description: 'Accede a nuestras llaves o la de tus clientes.',
-    imageUrl: 'https://cdn.prod.website-files.com/67e310fc26a7ea5ef01f179f/686dd3ef5b500e6bae39653c_comp_6.avif',
+    description: 'Descarga tu QR Bre-B y diligencia el formulario',
+    imageUrl: DescargaImage,
   },
   {
     step: 'Paso 3:',
     description: 'Paga y recauda en tiempo real, sin fricción ni horarios.',
-    imageUrl: 'https://cdn.prod.website-files.com/67e310fc26a7ea5ef01f179f/686dd3ef1ca1ef85b3903574_comp_9.avif',
+    imageUrl: PagoImage,
   },
   {
     step: 'Paso 4:',
-    description: 'Consulta y descarga tus movimientos en reportes on demand.',
-    imageUrl: 'https://cdn.prod.website-files.com/67e310fc26a7ea5ef01f179f/686dd3ef401c6a8f73bb97eb_comp_8.avif',
+    description: 'Consulta tus movimientos en reportes on demand.',
+    imageUrl: ConsultaImage,
   },
 ];
 

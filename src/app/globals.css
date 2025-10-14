@@ -2,7 +2,26 @@
 /* Updated: 2025-09-23T12:05:27.636Z */
 /* Updated: 2025-09-23T11:49:14.954Z */
 /* Updated: 2025-09-23T01:31:29.812Z */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
+/*@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');*/
+
+@font-face {
+  font-family: 'Bemovil Brand';
+  /* 🚨 REEMPLAZA ESTA URL con la ruta al archivo REGULAR/NORMAL de tu fuente */
+  src: url('/fonts/AvenirNextLTPro-Regular.otf') format('opentype');
+  font-weight: 400; /* Asignado al peso normal */
+  font-style: normal;
+  font-display: swap; 
+}
+
+/* 2. VERSIÓN BOLD (Peso 700) */
+@font-face {
+  font-family: 'Bemovil Brand';
+  src: url('/fonts/AvenirNextLTPro-Bold.otf') format('opentype');
+  font-weight: 700; /* Asignado al peso bold */
+  font-style: normal;
+  font-display: swap; 
+}
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
@@ -13,7 +32,7 @@
   --color-foreground: #280A56; /* Text Dark */
 
   --color-card: #ffffff;
-  --color-card-foreground: #280a56;
+  --color-card-foreground: #333333;
 
   --color-popover: #ffffff;
   --color-popover-foreground: #333333;
@@ -85,8 +104,8 @@
   --color-footer-background: #2F8C8A;
 
   /* Typography */
-  --font-display: "Playfair Display", serif;
-  --font-body: "Inter", sans-serif;
+  --font-display: "Bemovil Brand", serif;
+  --font-body: "Bemovil Brand", sans-serif;
 
   --text-h1: 3rem; /* 48px */
   --text-h2: 2.25rem; /* 36px */

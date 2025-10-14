@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import brebIllustration from '../../img/Gemini_Generated_Image_1ucb9g1ucb9g1ucb.png'; // Asegúrate de tener esta imagen en tu proyecto
+import brebIllustration from '../../img/breb1.png'; // Asegúrate de tener esta imagen en tu proyecto
 
 const WhatIsBreb: React.FC = () => {
   return (

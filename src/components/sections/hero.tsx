@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 
 // Eliminamos las importaciones no utilizadas de Shadcn/UI/React (Button, Input, Label, Select, etc.)
@@ -62,6 +63,17 @@ const HeroForm = () => {
 
 
 export default function HeroSection() {
+  const handleScroll = (e: any) => {
+    // Prevent default anchor navigation
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
+    const el = document.getElementById("contact-us");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      // Fallback: change hash (will jump in some browsers)
+      window.location.hash = "#contact-us";
+    }
+  };
     return (
         <section className="relative bg-[#0d1217] text-gray-100 overflow-hidden">
             <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_100%,#1e3a5f,#0d1217_52%)]" />
@@ -92,16 +104,19 @@ export default function HeroSection() {
                         <p className="mt-6 text-xl text-gray-200 leading-relaxed">
                             Recauda y paga al instante 24/7 a tus usuarios, nómina o proveedores con cualquier banco.
                         </p>
-                        <div className="mt-10">
-                            <a 
-                                href="#contact-us" 
-                                // El color del texto del botón fue cambiado a text-gray-900 (casi negro) para mejor contraste con bg-white
-                                className="inline-flex items-center justify-center px-8 py-4 bg-white text-gray-900 text-base font-semibold rounded-md shadow-md transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                            >
-                                Comienza hoy
-                                <ChevronRight className="ml-2 h-5 w-5" />
-                            </a>
-                        </div>
+            <div className="mt-10">
+              <motion.a
+                href="#contact-us"
+                onClick={handleScroll}
+                className="inline-flex items-center justify-center px-8 py-4 bg-white text-gray-900 text-base font-semibold rounded-md shadow-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                whileHover={{ translateY: -3 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              >
+                Comienza hoy
+                <ChevronRight className="ml-2 h-5 w-5" />
+              </motion.a>
+            </div>
                     </div>
                     <div className="w-full max-w-lg mx-auto lg:max-w-none">
                         {/* 🚀 Aquí se renderiza el HeroForm con el Iframe */}

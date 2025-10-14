@@ -45,7 +45,7 @@ const Navigation = () => {
         </Link>
         <div className="flex items-center">
           <a
-            href="https://www.cobre.com/breb-empresas-ads#contact-us"
+            href="#contact-us"
             className="text-base font-semibold text-foreground bg-background border border-border hover:bg-secondary px-6 py-2.5 rounded-md transition-colors"
           >
             Registrarme

@@ -1,5 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
+import RecaudosImage from '@/img/breb2.png';
+import CelularImage from '@/img/breb3.png';
+import TarimaImage from '@/img/breb4.png';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 
@@ -106,14 +109,14 @@ const HowCobreEnhances = () => {
           <FeatureCard
             title="Recaudos en tiempo real"
             description={<DescriptionOne />}
-            imageUrl="https://cdn.prod.website-files.com/67e310fc26a7ea5ef01f179f/686d8ece5e76fde5c53beaa3_bre-b_1.avif"
+            imageUrl={RecaudosImage.src}
             imageAlt="Ilustración de personas haciendo una transacción que representa los recaudos en tiempo real"
             imageOnLeft={false}
           />
           <FeatureCard
             title="Pagos inmediatos, sin fricción ni horarios"
             description={<DescriptionTwo />}
-            imageUrl="https://cdn.prod.website-files.com/67e310fc26a7ea5ef01f179f/686d8ece874d16e1f59cd8e4_bre-b_2.avif"
+            imageUrl={CelularImage.src}
             imageAlt="Ilustración de un calendario y un reloj que simboliza pagos inmediatos sin horarios"
             imageOnLeft={true}
           />
@@ -125,7 +128,7 @@ const HowCobreEnhances = () => {
               </>
             }
             description={<DescriptionThree />}
-            imageUrl="https://cdn.prod.website-files.com/67e310fc26a7ea5ef01f179f/686d8ecef2e87872930cd703_bre-b_3.avif"
+            imageUrl={TarimaImage.src}
             imageAlt="Ilustración de un panel de control con una lupa para representar reportes automáticos"
             imageOnLeft={false}
             cta={{
