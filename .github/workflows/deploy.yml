@@ -25,22 +25,33 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      
+      # --- INICIO DE CAMBIOS PARA PNPM ---
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 8 # Puedes ajustar la versión de pnpm si usas una específica
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "18" # O la versión de Node que uses
-          cache: "npm"
+          cache: 'pnpm' # ¡Importante! Cambiamos el caché a pnpm
+
       - name: Install Dependencies
-        run: npm install
+        run: pnpm install # Usamos pnpm para instalar
+
       - name: Build with Next.js
-        run: npm run build
+        run: pnpm run build # Usamos pnpm para construir
+      # --- FIN DE LOS CAMBIOS ---
+
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
         with:
           # Sube el contenido de la carpeta "out"
           path: ./out
 
-  # Job de despliegue
+  # Job de despliegue (este no cambia)
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -52,4 +63,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        
