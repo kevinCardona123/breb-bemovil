@@ -1,0 +1,55 @@
+# Nombre del flujo de trabajo
+name: Deploy Next.js site to Pages
+
+# Se ejecuta cada vez que haces un "push" a la rama "main"
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+# Establece los permisos para que la Acción pueda desplegar en tu nombre
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Permite solo un despliegue concurrente, cancelando los anteriores
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  # Job de construcción
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18" # O la versión de Node que uses
+          cache: "npm"
+      - name: Install Dependencies
+        run: npm install
+      - name: Build with Next.js
+        run: npm run build
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Sube el contenido de la carpeta "out"
+          path: ./out
+
+  # Job de despliegue
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    name: Deploy
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        
